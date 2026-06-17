@@ -1,0 +1,6 @@
+{
+  "name": "Agent Skills Developer Workspace",
+  "description": "An interactive development workspace and simulator for creating, testing, and progressively loading agent skills conforming to the agentskills.io standard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

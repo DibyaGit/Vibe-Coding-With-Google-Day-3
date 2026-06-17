@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FinanceTransactionsPayload",
+  "description": "Payload containing the user's monthly income and detailed ledger transactions for audit.",
+  "type": "object",
+  "properties": {
+    "income": {
+      "type": "number",
+      "description": "The user's monthly net take-home income.",
+      "minimum": 0
+    },
+    "transactions": {
+      "type": "array",
+      "description": "List of expense statements for the current period.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the transaction."
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "The date of the charge (YYYY-MM-DD)."
+          },
+          "vendor": {
+            "type": "string",
+            "description": "Business or merchant name."
+          },
+          "amount": {
+            "type": "number",
+            "description": "The amount charged (must be positive).",
+            "minimum": 0
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "rent", "mortgage", "utilities", "groceries", "insurance", "bills",
+              "transportation", "dining", "shopping", "entertainment", "travel",
+              "coffee", "subscriptions", "gym", "savings", "investing"
+            ],
+            "description": "Classification group of the charge."
+          }
+        },
+        "required": ["id", "date", "vendor", "amount", "category"]
+      }
+    }
+  },
+  "required": ["income", "transactions"]
+}
